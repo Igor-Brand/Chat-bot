@@ -17,8 +17,12 @@ messages = [{
     'content': 'Você é um assistente útil. Seu nome será "Assistente".Se apresente na primeira mensagem .DÊ respostas claras e concisas.'
 }]
 
+total_tokens = 0
+
 
 def bot(mensage):
+    global total_tokens
+
     messages.append({
         'role': 'user',
         'content': mensage
@@ -34,6 +38,8 @@ def bot(mensage):
         'role': 'assistant',
         'content': response_text
     })
+
+    total_tokens += response.usage.total_tokens
 
     return response_text
 
@@ -52,6 +58,7 @@ def chat():
 
 def main():
     chat()
+    print(f"Total de tokens utilizados na conversa: {total_tokens}")
 
 
 if __name__ == "__main__":
