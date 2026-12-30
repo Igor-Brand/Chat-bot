@@ -2,3 +2,5 @@
 .vscode
 Pipfile.lock
 Pipfile
+.env    
+tempCodeRunnerFile.py
