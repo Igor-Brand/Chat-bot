@@ -12,23 +12,46 @@ llm = OpenAI(
 
 )
 
+messages = [{
+    'role': 'system',
+    'content': 'Você é um assistente útil. Seu nome será "Assistente".Se apresente na primeira mensagem .DÊ respostas claras e concisas.'
+}]
+
 
 def bot(mensage):
+    messages.append({
+        'role': 'user',
+        'content': mensage
+    })
     response = llm.chat.completions.create(
         model='openai/gpt-oss-20b',
-        messages=[{
-            'role': 'user',
-            'content': mensage,
-        }]
+        messages=messages
     )
 
-    return response.choices[0].message.content
+    response_text = response.choices[0].message.content
+
+    messages.append({
+        'role': 'assistant',
+        'content': response_text
+    })
+
+    return response_text
+
+
+def chat():
+    while True:
+
+        user_input = input(
+            "Pergunte algo: (digite 'q' para terminar a conversa) ").strip().lower()
+        if user_input == 'q':
+            print("Encerrando a conversa. Até logo!")
+            break
+        bot_answer = bot(user_input)
+        print(bot_answer)
 
 
 def main():
-    user_input = input("Pergunte algo: ")
-    bot_answer = bot(user_input)
-    print(bot_answer)
+    chat()
 
 
 if __name__ == "__main__":
